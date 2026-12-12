@@ -1,0 +1,10 @@
+{
+  "name": "Remix Hearth \u0026 Pantry",
+  "description": "Offline-ready recipe discovery, dietary and pantry ingredient filtering, nutrition tracking, grocery list generation, hands-free voice cooking, kitchen timers, and collaborative family meal planning.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

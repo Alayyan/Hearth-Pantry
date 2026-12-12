@@ -1,0 +1,601 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile storing favorites, pantry staples, dietary defaults, accessibility preferences, and daily nutrition targets.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "format": "email",
+          "description": "User private email address (strictly owner-readable)."
+        },
+        "favoriteRecipeIds": {
+          "type": "array",
+          "description": "Bounded list (max 100) of saved favorite recipe IDs."
+        },
+        "pantryIngredients": {
+          "type": "array",
+          "description": "Bounded list (max 80) of available pantry ingredient names."
+        },
+        "dietaryPreferences": {
+          "type": "array",
+          "description": "Bounded list (max 20) of preferred dietary filters."
+        },
+        "calorieGoal": {
+          "type": "number",
+          "description": "Daily calorie target (800 to 8000)."
+        },
+        "proteinGoal": {
+          "type": "number",
+          "description": "Daily protein target in grams (20 to 500)."
+        },
+        "carbsGoal": {
+          "type": "number",
+          "description": "Daily carbohydrate target in grams (20 to 800)."
+        },
+        "fatGoal": {
+          "type": "number",
+          "description": "Daily fat target in grams (15 to 300)."
+        },
+        "fiberGoal": {
+          "type": "number",
+          "description": "Daily fiber target in grams (5 to 150)."
+        },
+        "largeTextMode": {
+          "type": "boolean",
+          "description": "Accessibility preference for larger, kitchen-counter legible typography."
+        },
+        "dailyReminderEnabled": {
+          "type": "boolean",
+          "description": "Whether recurring daily pantry and meal-planning reminders are enabled."
+        },
+        "dailyReminderTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "Preferred daily reminder local time in 24-hour HH:MM format."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "favoriteRecipeIds",
+        "pantryIngredients",
+        "dietaryPreferences",
+        "calorieGoal",
+        "proteinGoal",
+        "carbsGoal",
+        "fatGoal",
+        "fiberGoal",
+        "largeTextMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroceryItem": {
+      "title": "GroceryItem",
+      "description": "An individual shopping list item synced to a user's personal grocery list.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Produce",
+            "Bakery & Bread",
+            "Proteins",
+            "Dairy & Eggs",
+            "Pantry & Grains",
+            "Oils, Sauces & Condiments",
+            "Herbs & Spices",
+            "Frozen & Beverages",
+            "Other"
+          ]
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "recipeSource": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "quantity",
+        "unit",
+        "category",
+        "checked",
+        "recipeSource",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NutritionLog": {
+      "title": "NutritionLog",
+      "description": "A logged meal entry for the user's daily nutritional tracker.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["Breakfast", "Lunch", "Dinner", "Snack"]
+        },
+        "recipeId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "servings": {
+          "type": "number"
+        },
+        "calories": {
+          "type": "number"
+        },
+        "protein": {
+          "type": "number"
+        },
+        "carbs": {
+          "type": "number"
+        },
+        "fat": {
+          "type": "number"
+        },
+        "fiber": {
+          "type": "number"
+        },
+        "sodium": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "mealType",
+        "recipeId",
+        "title",
+        "servings",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "fiber",
+        "sodium",
+        "createdAt"
+      ]
+    },
+    "RecipeCollection": {
+      "title": "RecipeCollection",
+      "description": "A custom user-named folder of saved recipes (e.g., Holiday Favorites, Quick Weeknight Dinners).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "recipeIds": {
+          "type": "array",
+          "description": "Bounded list (max 100) of recipe IDs saved in this custom collection."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "description",
+        "recipeIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PersonalRecipeRating": {
+      "title": "PersonalRecipeRating",
+      "description": "A user's personal 1-to-5 star rating, cooked status, and short tasting note for a recipe.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5."
+        },
+        "cooked": {
+          "type": "boolean",
+          "description": "Whether the user has cooked this recipe."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional brief kitchen tasting note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "recipeId",
+        "rating",
+        "cooked",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedRecipe": {
+      "title": "SharedRecipe",
+      "description": "A user-created recipe shared with family, friends, or the community.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "cuisine": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "course": {
+          "type": "string",
+          "enum": ["Breakfast", "Lunch", "Dinner", "Snack", "Soup & Stew"]
+        },
+        "prepMinutes": {
+          "type": "number"
+        },
+        "cookMinutes": {
+          "type": "number"
+        },
+        "servings": {
+          "type": "number"
+        },
+        "dietaryTags": {
+          "type": "array"
+        },
+        "ingredients": {
+          "type": "array"
+        },
+        "steps": {
+          "type": "array"
+        },
+        "nutrition": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "visibility",
+        "title",
+        "summary",
+        "cuisine",
+        "course",
+        "prepMinutes",
+        "cookMinutes",
+        "servings",
+        "dietaryTags",
+        "ingredients",
+        "steps",
+        "nutrition",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealCircle": {
+      "title": "MealCircle",
+      "description": "A shared family or friend circle for collaborating on weekly meal plans.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "inviteCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "inviteOpen": {
+          "type": "boolean"
+        },
+        "memberIds": {
+          "type": "array",
+          "description": "Bounded list (max 12) of member UIDs for secure list queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "name",
+        "inviteCode",
+        "inviteOpen",
+        "memberIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CircleMember": {
+      "title": "CircleMember",
+      "description": "Authoritative membership record in a MealCircle subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "circleId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "member"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "circleId", "displayName", "role", "joinedAt"]
+    },
+    "WeeklyMealPlan": {
+      "title": "WeeklyMealPlan",
+      "description": "Collaborative weekly meal plan schedule and family notes for a MealCircle.",
+      "type": "object",
+      "properties": {
+        "circleId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekStart": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "slots": {
+          "type": "object",
+          "description": "Map of up to 21 day_meal slots (e.g. mon_dinner) to scheduled recipe references."
+        },
+        "notes": {
+          "type": "array",
+          "description": "Bounded list (max 25) of short family coordination notes."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["circleId", "weekStart", "slots", "notes", "updatedBy", "updatedAt"]
+    },
+    "CircleRecipeRatings": {
+      "title": "CircleRecipeRatings",
+      "description": "Aggregated family circle ratings for a single recipe, keyed by member UID (bounded to max 12 members).",
+      "type": "object",
+      "properties": {
+        "circleId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ratingsByUser": {
+          "type": "object",
+          "description": "Map of up to 12 member UIDs to their individual 1-5 star rating entry."
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["circleId", "recipeId", "ratingsByUser", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile containing private email, favorites, pantry staples, and nutrition targets."
+    },
+    "/users/{userId}/groceryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GroceryItem" },
+      "description": "Owner-only personal grocery list items synced across devices and offline."
+    },
+    "/users/{userId}/nutritionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/NutritionLog" },
+      "description": "Owner-only daily nutrition tracker logs."
+    },
+    "/users/{userId}/recipeCollections/{collectionId}": {
+      "schema": { "$ref": "#/entities/RecipeCollection" },
+      "description": "Owner-only custom folders of saved recipes curated by the user."
+    },
+    "/users/{userId}/recipeRatings/{recipeId}": {
+      "schema": { "$ref": "#/entities/PersonalRecipeRating" },
+      "description": "Owner-only 5-star ratings and tasting notes for recipes the user has cooked."
+    },
+    "/sharedRecipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SharedRecipe" },
+      "description": "User-created community or personal recipes shareable via link or family meal plans."
+    },
+    "/mealCircles/{circleId}": {
+      "schema": { "$ref": "#/entities/MealCircle" },
+      "description": "Family or friend circles for collaborative meal planning."
+    },
+    "/mealCircles/{circleId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/CircleMember" },
+      "description": "Authoritative Master Gate membership subcollection for a meal circle."
+    },
+    "/mealCircles/{circleId}/plans/{weekId}": {
+      "schema": { "$ref": "#/entities/WeeklyMealPlan" },
+      "description": "Weekly meal plan document with day/meal slots and family notes."
+    },
+    "/mealCircles/{circleId}/recipeRatings/{recipeId}": {
+      "schema": { "$ref": "#/entities/CircleRecipeRatings" },
+      "description": "Family circle member ratings for a recipe, readable by circle members and writable strictly per member UID."
+    }
+  }
+}

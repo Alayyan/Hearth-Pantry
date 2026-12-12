@@ -1,0 +1,392 @@
+/*
+ * Printer-Friendly Stylesheet for Hearth & Pantry
+ * Produces an ink-saving, editorial cookbook sheet when printing recipes
+ * from RecipeDetailModal, while keeping general page printing clean.
+ */
+
+.recipe-print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 0.55in 0.6in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* General fallback when printing outside the RecipeDetailModal */
+  header,
+  footer,
+  nav,
+  [role="status"],
+  .no-print {
+    display: none !important;
+  }
+
+  /* When RecipeDetailModal is open, hide the interactive app shell and print only the clean recipe card */
+  body.recipe-print-active #root {
+    display: none !important;
+  }
+
+  body.recipe-print-active .recipe-print-sheet {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #111111;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  }
+
+  /* Masthead */
+  .print-masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12pt;
+    border-bottom: 1.5pt solid #0f172a;
+    padding-bottom: 6pt;
+    margin-bottom: 14pt;
+  }
+
+  .print-brand {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 11pt;
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+
+  .print-masthead-meta {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 8pt;
+    color: #334155;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Recipe Header / Hero */
+  .print-hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18pt;
+    margin-bottom: 12pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-hero-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .print-kicker {
+    font-size: 8.5pt;
+    color: #334155;
+    margin: 0 0 4pt 0;
+  }
+
+  .print-title {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 21pt;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #111111;
+    margin: 0 0 6pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-summary {
+    font-size: 10pt;
+    line-height: 1.48;
+    color: #1e293b;
+    margin: 0 0 6pt 0;
+  }
+
+  .print-dietary {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #047857;
+    margin: 0;
+  }
+
+  .print-photo-wrap {
+    width: 1.75in;
+    height: 1.32in;
+    border: 0.75pt solid #cbd5e1;
+    border-radius: 4pt;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .print-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Kitchen Quick-Facts Strip */
+  .print-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10pt;
+    border-top: 0.75pt solid #cbd5e1;
+    border-bottom: 0.75pt solid #cbd5e1;
+    padding: 8pt 0;
+    margin-bottom: 16pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-fact-label {
+    display: block;
+    font-size: 7.5pt;
+    color: #334155;
+    margin-bottom: 2pt;
+  }
+
+  .print-fact-value {
+    display: block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #111111;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-fact-sub {
+    display: block;
+    font-size: 7.5pt;
+    color: #334155;
+    margin-top: 1pt;
+  }
+
+  /* 2-Column Cookbook Body */
+  .print-body {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 22pt;
+    align-items: start;
+    margin-bottom: 16pt;
+  }
+
+  .print-ingredients-col {
+    border-right: 0.75pt solid #cbd5e1;
+    padding-right: 16pt;
+  }
+
+  .print-section-heading {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 13pt;
+    font-weight: 600;
+    color: #111111;
+    margin: 0 0 8pt 0;
+    padding-bottom: 4pt;
+    border-bottom: 0.75pt solid #cbd5e1;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-ingredient-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-ingredient-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7pt;
+    padding: 4.5pt 0;
+    border-bottom: 0.5pt solid #e2e8f0;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-ingredient-item:last-child {
+    border-bottom: none;
+  }
+
+  .print-checkbox {
+    display: inline-block;
+    width: 9pt;
+    height: 9pt;
+    border: 0.9pt solid #1e293b;
+    border-radius: 1.5pt;
+    margin-top: 2pt;
+    flex-shrink: 0;
+  }
+
+  .print-qty {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #111111;
+  }
+
+  .print-swap-note {
+    display: block;
+    font-size: 8pt;
+    color: #334155;
+    margin-top: 1.5pt;
+  }
+
+  /* Preparation Steps */
+  .print-steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9pt;
+    margin-bottom: 10pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .print-step-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .print-step-num {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #047857;
+    width: 18pt;
+    flex-shrink: 0;
+    padding-top: 1pt;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-step-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .print-step-text {
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #111111;
+    margin: 0;
+  }
+
+  .print-step-timer {
+    display: inline-block;
+    margin-top: 4pt;
+    padding: 1.5pt 6pt;
+    border: 0.75pt solid #6ee7b7;
+    border-radius: 3pt;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 8pt;
+    color: #047857;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Handwritten Kitchen Notes Block */
+  .print-notes {
+    margin-top: 16pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-notes-title {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 10pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0 0 6pt 0;
+  }
+
+  .print-note-line {
+    height: 18pt;
+    border-bottom: 0.75pt dotted #94a3b8;
+  }
+
+  /* Nutrition Strip */
+  .print-nutrition {
+    border-top: 1pt solid #0f172a;
+    padding-top: 9pt;
+    margin-top: 10pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-nutrition-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6pt;
+  }
+
+  .print-nutrition-title {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #111111;
+    margin: 0;
+  }
+
+  .print-nutrition-sub {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 8pt;
+    color: #334155;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6pt;
+  }
+
+  .print-nutrition-cell-label {
+    display: block;
+    font-size: 7.5pt;
+    color: #334155;
+  }
+
+  .print-nutrition-cell-value {
+    display: block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #111111;
+    font-variant-numeric: tabular-nums;
+    margin-top: 1pt;
+  }
+
+  /* Quiet Print Footer */
+  .print-footer {
+    margin-top: 14pt;
+    padding-top: 6pt;
+    border-top: 0.5pt solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #334155;
+  }
+}
